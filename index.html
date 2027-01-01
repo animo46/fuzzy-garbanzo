@@ -2,66 +2,75 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<title>Triathlon training</title>
+<meta name="claude:search" content="A weekly training planner for an Olympic distance triathlon. Shows each week’s swims, rides and runs with heart rate and power targets, reads finished training from Strava, adapts the next week, and can ask Claude for a weekly review. Bold black and white with a colour for each sport.">
 <script src="js/shared/apply-settings.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<title>Triathlon Training</title>
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
-<script type="module" blocking="render" src="js/theme-page.js"></script>
+<link rel="stylesheet" href="css/plan.css">
+<script type="module" src="js/app.js"></script>
 </head>
 <body>
-<!-- The theme on show, with made-up sessions. The real home page replaces this. -->
-<main class="screen">
+<main class="screen" id="loading"><p class="countdown" id="loading-text" role="status">Opening your plan…</p></main>
+
+<main class="screen" id="week-view" hidden>
   <div class="top-bar">
     <h1>Training</h1>
     <div class="top-btns">
-      <button class="square-btn" type="button" aria-label="Progress" data-icon="bars"></button>
-      <button class="square-btn" type="button" aria-label="Your account" data-icon="person"></button>
+      <button class="square-btn" type="button" id="open-plan" aria-label="Whole plan" data-icon="bars"></button>
+      <button class="square-btn" type="button" id="open-setup" aria-label="Settings" data-icon="sliders"></button>
     </div>
   </div>
+  <p class="countdown" id="countdown"></p>
+  <p class="form-error" id="trouble" role="alert" hidden></p>
+  <div class="week" id="week"></div>
+</main>
 
-  <a class="banner" href="#week" data-sport="bike">
-    <span class="banner-title">Today: long ride</span>
-    <span class="card-arrow" data-icon="arrow"></span>
-  </a>
-
-  <h2 id="week">Example week</h2>
-  <ul class="cards">
-    <li><a class="card" href="#week" data-sport="swim">
-      <span class="card-icon" data-icon="swim"></span>
-      <span class="card-title">Swim <span class="card-tag done">Done</span><small>Technique, 45 minutes</small></span>
-      <span class="card-arrow" data-icon="arrow"></span></a></li>
-    <li><a class="card" href="#week" data-sport="run">
-      <span class="card-icon" data-icon="run"></span>
-      <span class="card-title">Run <span class="card-tag missed">Missed</span><small>Easy, 40 minutes</small></span>
-      <span class="card-arrow" data-icon="arrow"></span></a></li>
-    <li><a class="card" href="#week" data-sport="bike">
-      <span class="card-icon" data-icon="bike"></span>
-      <span class="card-title">Bike <span class="card-tag">Today</span><small>Long ride, 90 minutes</small></span>
-      <span class="card-arrow" data-icon="arrow"></span></a></li>
-    <li><a class="card" href="#week" data-sport="strength">
-      <span class="card-icon" data-icon="strength"></span>
-      <span class="card-title">Strength<small>Core, 20 minutes</small></span>
-      <span class="card-arrow" data-icon="arrow"></span></a></li>
-  </ul>
-
-  <h2>Buttons</h2>
-  <div class="dialog-actions">
-    <button class="btn btn-primary" type="button" id="open-dialog">Open a dialog</button>
-    <button class="btn" type="button">Secondary</button>
-    <button class="btn btn-danger" type="button">Delete</button>
+<main class="screen" id="setup-view" hidden>
+  <div class="top-bar">
+    <h1 id="setup-title">Settings</h1>
+    <div class="top-btns"><button class="square-btn" type="button" id="close-setup" aria-label="Back to your week" data-icon="close"></button></div>
   </div>
 
-  <h2>Settings</h2>
-  <div class="settings">
-    <label class="setting">
-      <span><b>A switch</b><small>With a line to explain it</small></span>
-      <input type="checkbox" class="switch" checked>
+  <form class="plan-form" id="plan-form" novalidate>
+    <p id="intro">A weekly plan for an Olympic distance triathlon: a 1.5 km swim, a 40 km ride and a 10 km run. Each week changes with what you did the week before.</p>
+    <label class="field">Race day
+      <input type="date" id="race" required>
     </label>
+    <fieldset class="field" id="now-field">
+      <legend>Hours you train a week now</legend>
+      <div class="choices" id="now"></div>
+      <small>Your first week starts here. If in doubt, go lower.</small>
+    </fieldset>
+    <fieldset class="field">
+      <legend>Hours you can give at most</legend>
+      <div class="choices" id="hours"></div>
+      <small id="hours-note">The plan builds up to this.</small>
+    </fieldset>
+    <div class="thresholds" id="thresholds">
+      <h2>Your thresholds</h2>
+      <p class="muted">These set your tempo, threshold and other zones. The plan has a test for each in its first weeks, so leave them empty until then.</p>
+      <label class="field">Run threshold heart rate
+        <input type="number" id="run-hr" inputmode="numeric" min="100" max="220" autocomplete="off">
+      </label>
+      <label class="field">Bike threshold heart rate
+        <input type="number" id="bike-hr" inputmode="numeric" min="100" max="220" autocomplete="off">
+      </label>
+      <label class="field">Bike threshold power, in watts
+        <input type="number" id="ftp" inputmode="numeric" min="50" max="500" autocomplete="off">
+        <small>Only if your bike has a power meter. Strava’s own estimate isn’t close enough.</small>
+      </label>
+    </div>
+    <p class="form-error" id="form-error" role="alert" hidden></p>
+    <button class="btn btn-primary btn-block" id="save">Save</button>
+  </form>
+
+  <div class="settings">
     <fieldset class="setting">
       <legend>Appearance</legend>
       <div class="choices">
@@ -77,18 +86,21 @@
         <label><input type="radio" name="text" value="large"><span class="larger">Large</span></label>
       </div>
     </fieldset>
+    <button class="setting" type="button" id="clear">
+      <span><b>Start again</b><small>Deletes the plan and everything logged in it</small></span>
+      <span data-icon="next"></span>
+    </button>
   </div>
 </main>
 
-<dialog id="dialog" aria-labelledby="dialog-title">
-  <form method="dialog">
-    <h2 id="dialog-title">Move this session?</h2>
-    <p class="muted">An example of a question the app might ask.</p>
-    <div class="dialog-actions">
-      <button class="btn btn-primary">Move it</button>
-      <button class="btn">Keep it</button>
-    </div>
-  </form>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
+<dialog id="clear-dialog" aria-labelledby="clear-title">
+  <h2 id="clear-title">Delete your plan?</h2>
+  <p class="muted">The plan and everything logged in it will be deleted. This can’t be undone. Strava isn’t touched.</p>
+  <div class="dialog-actions">
+    <button class="btn btn-primary" type="button" data-close>Keep my plan</button>
+    <button class="btn btn-danger" type="button" id="clear-yes">Delete it</button>
+  </div>
 </dialog>
 </body>
 </html>

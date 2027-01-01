@@ -1,0 +1,81 @@
+/* The week screen and the plan's settings. */
+
+.countdown { font-weight: 700; color: var(--muted); }
+
+/* Back, the week's dates, next */
+.week-nav { display: flex; align-items: center; gap: 4px; margin: 0 -10px; }
+.week-nav > div { flex: 1; min-width: 0; text-align: center; }
+.week-nav p { font-weight: 700; color: var(--muted); }
+.week-nav .icon-btn:disabled { opacity: 0.25; cursor: default; }
+
+/* How much of the week is done, and why it's the size it is */
+.week-sum { display: flex; flex-direction: column; gap: 10px; }
+.week-total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.week-total b { font-size: 1.25rem; font-weight: 900; }
+.meter { height: 20px; border: var(--border) solid var(--ink); }
+.meter span { display: block; height: 100%; max-width: 100%; background: var(--good); }
+
+.week { display: flex; flex-direction: column; gap: 28px; }
+button.card, button.banner { appearance: none; width: 100%; font: inherit; text-align: left; letter-spacing: inherit; border-radius: 0; cursor: pointer; }
+button.banner { width: calc(100% - 6px); }
+button.banner small { display: block; font-size: 1rem; font-weight: 700; line-height: 1.4; }
+.card .card-day { display: block; font-size: 0.875rem; font-weight: 700; color: var(--muted); }
+.card:active .card-day { color: inherit; }
+@media (hover: hover) { .card:hover .card-day { color: inherit; } }
+.card-title .card-tag { margin-left: 6px; }
+.race-card { --sport: var(--yellow); display: block; cursor: default; }
+.race-card:is(:hover, :active) { color: #000; background: var(--sport); }
+
+/* Sheets: a session, training to add, the whole plan */
+.sheet .icon-btn { margin: -8px -10px 0 auto; }
+.sheet-head { align-items: flex-start; }
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; font-weight: 900; }
+.field legend { padding: 0; margin-bottom: 8px; }
+.field input:is([type="number"], [type="date"]) {
+  appearance: none;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 1.125rem;
+  text-align: left;
+  color: inherit;
+  background: var(--bg);
+  border: var(--border) solid var(--ink);
+  border-radius: 0;
+}
+.field small { font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.field .choices { width: 100%; }
+.choices label { min-width: 0; flex-basis: 0; }
+.choices input:disabled { cursor: default; }
+.choices input:disabled + span { opacity: 0.3; }
+
+.plan-list { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.plan-phase { padding: 18px 0 8px; }
+.plan-row { appearance: none; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 4px; font: inherit; text-align: left; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--ink); cursor: pointer; }
+.plan-row span { flex: 1; font-weight: 900; }
+.plan-row small { display: block; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.plan-row[aria-current] { color: #000; background: var(--yellow); }
+.plan-row[aria-current] small { color: inherit; }
+
+.plan-form { display: flex; flex-direction: column; gap: 24px; }
+.form-error { font-weight: 700; color: var(--bad); }
+
+/* A session's targets */
+.targets { margin: 0; padding: 12px 14px; list-style: none; font-weight: 700; border-left: 10px solid var(--sport, var(--ink)); background: var(--panel-raised); }
+.targets li:first-child { font-weight: 900; }
+.note { padding: 12px 14px; font-weight: 700; color: #000; background: var(--yellow); }
+
+/* Minutes in each zone: a row each, labelled, so the bar's colour carries nothing */
+.zones { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 6px 12px; align-items: center; margin: 0; }
+.zones dt { font-size: 0.9375rem; font-weight: 700; }
+.zones dd { margin: 0; font-size: 0.9375rem; font-weight: 700; text-align: right; }
+.zones .zone-bar { height: 12px; }
+.zone-bar span { display: block; height: 100%; min-width: 1px; background: var(--ink); }
+
+.part { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 2px solid var(--ink); }
+.part ul { margin: 0; padding-left: 20px; }
+.field textarea { width: 100%; min-height: 96px; padding: 10px 12px; font: inherit; font-size: 1.0625rem; color: inherit; background: var(--bg); border: var(--border) solid var(--ink); border-radius: 0; resize: vertical; }
+.thresholds { display: flex; flex-direction: column; gap: 20px; }
+.sheet > form, .sheet > div { display: flex; flex-direction: column; gap: 16px; }
+dialog.sheet > .sheet-head, .sheet .sheet-head { flex-direction: row; }
