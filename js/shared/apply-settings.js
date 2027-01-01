@@ -4,11 +4,13 @@
   const root = document.documentElement;
   const THEME_COLOUR = { light: '#ffffff', dark: '#0d0d0d' };
 
+  const given = root.getAttribute('data-theme'); // claude.ai puts the viewer's own choice here
+
   window.applySettings = () => {
     let s = {};
     try { s = JSON.parse(localStorage.getItem('training:settings')) || {}; } catch { /* the defaults */ }
     const set = (key, value) => (value ? root.setAttribute(key, value) : root.removeAttribute(key));
-    set('data-theme', THEME_COLOUR[s.theme] ? s.theme : null); // none: match the phone
+    set('data-theme', THEME_COLOUR[s.theme] ? s.theme : given); // none: match the phone
     set('data-text', s.text === 'large' ? 'large' : null);
     // The browser's own bars follow a chosen appearance too
     document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {

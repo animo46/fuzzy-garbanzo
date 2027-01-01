@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="js/shared/apply-settings.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<title>Theme – Triathlon Training</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<script type="module" blocking="render" src="js/theme-page.js"></script>
+</head>
+<body>
+<!-- The theme on show, with made-up sessions -->
+<main class="screen">
+  <div class="top-bar">
+    <h1>Training</h1>
+    <div class="top-btns">
+      <button class="square-btn" type="button" aria-label="Progress" data-icon="bars"></button>
+      <button class="square-btn" type="button" aria-label="Your account" data-icon="person"></button>
+    </div>
+  </div>
+
+  <a class="banner" href="#week" data-sport="bike">
+    <span class="banner-title">Today: long ride</span>
+    <span class="card-arrow" data-icon="arrow"></span>
+  </a>
+
+  <h2 id="week">Example week</h2>
+  <ul class="cards">
+    <li><a class="card" href="#week" data-sport="swim">
+      <span class="card-icon" data-icon="swim"></span>
+      <span class="card-title">Swim <span class="card-tag done">Done</span><small>Technique, 45 minutes</small></span>
+      <span class="card-arrow" data-icon="arrow"></span></a></li>
+    <li><a class="card" href="#week" data-sport="run">
+      <span class="card-icon" data-icon="run"></span>
+      <span class="card-title">Run <span class="card-tag missed">Missed</span><small>Easy, 40 minutes</small></span>
+      <span class="card-arrow" data-icon="arrow"></span></a></li>
+    <li><a class="card" href="#week" data-sport="bike">
+      <span class="card-icon" data-icon="bike"></span>
+      <span class="card-title">Bike <span class="card-tag">Today</span><small>Long ride, 90 minutes</small></span>
+      <span class="card-arrow" data-icon="arrow"></span></a></li>
+    <li><a class="card" href="#week" data-sport="strength">
+      <span class="card-icon" data-icon="strength"></span>
+      <span class="card-title">Strength<small>Core, 20 minutes</small></span>
+      <span class="card-arrow" data-icon="arrow"></span></a></li>
+  </ul>
+
+  <h2>Buttons</h2>
+  <div class="dialog-actions">
+    <button class="btn btn-primary" type="button" id="open-dialog">Open a dialog</button>
+    <button class="btn" type="button">Secondary</button>
+    <button class="btn btn-danger" type="button">Delete</button>
+  </div>
+
+  <h2>Settings</h2>
+  <div class="settings">
+    <label class="setting">
+      <span><b>A switch</b><small>With a line to explain it</small></span>
+      <input type="checkbox" class="switch" checked>
+    </label>
+    <fieldset class="setting">
+      <legend>Appearance</legend>
+      <div class="choices">
+        <label><input type="radio" name="theme" value=""><span>Match phone</span></label>
+        <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="setting">
+      <legend>Text size</legend>
+      <div class="choices">
+        <label><input type="radio" name="text" value=""><span>Standard</span></label>
+        <label><input type="radio" name="text" value="large"><span class="larger">Large</span></label>
+      </div>
+    </fieldset>
+  </div>
+</main>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form method="dialog">
+    <h2 id="dialog-title">Move this session?</h2>
+    <p class="muted">An example of a question the app might ask.</p>
+    <div class="dialog-actions">
+      <button class="btn btn-primary">Move it</button>
+      <button class="btn">Keep it</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
