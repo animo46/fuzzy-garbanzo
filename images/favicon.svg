@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- Swim, bike, run: the three sports' colours, with black rules between them -->
+  <rect width="96" height="96" fill="#000"/>
+  <rect width="96" height="28" fill="#0abbee"/><rect y="34" width="96" height="28" fill="#ffdc1a"/><rect y="68" width="96" height="28" fill="#ff8ccf"/>
+</svg>
